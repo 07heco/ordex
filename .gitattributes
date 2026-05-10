@@ -1,0 +1,55 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# ============================================
+# GitHub Linguist: 主语言显示为 Java
+# ============================================
+# 将前端代码标记为 vendored，不计入语言统计
+orderx-web/** linguist-vendored
+# 将文档标记为文档类，不计入代码统计
+*.md linguist-documentation
+
+# Java source files
+*.java text diff=java
+*.xml text diff=java
+*.properties text diff=java
+*.yml text diff=java
+*.yaml text diff=java
+
+# Web/Markup
+*.html text diff=html
+*.css text diff=css
+*.js text
+*.jsx text
+*.ts text
+*.tsx text
+*.json text
+*.sql text
+
+# Scripts
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+mvnw text eol=lf
+
+# Binary files
+*.jar binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.tar binary
+*.class binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.eot binary
+
+# Gradle
+*.gradle text
+gradlew text eol=lf

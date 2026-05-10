@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orderx.marketing.mapper.CouponMapper">
+    <resultMap id="BaseResultMap" type="com.orderx.marketing.entity.Coupon">
+        <id column="id" property="id"/>
+        <result column="coupon_code" property="couponCode"/>
+        <result column="name" property="name"/>
+        <result column="type" property="type"/>
+        <result column="value" property="value"/>
+        <result column="min_order_amount" property="minOrderAmount"/>
+        <result column="status" property="status"/>
+        <result column="template_id" property="templateId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+</mapper>

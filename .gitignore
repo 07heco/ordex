@@ -1,0 +1,87 @@
+# ============================================
+# OrderX 分布式订单支付系统 - Git 忽略文件
+# ============================================
+
+# --- Java / Maven ---
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+replay_pid*
+
+# Maven Wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# --- IDE ---
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# --- Node / Frontend ---
+node_modules/
+dist/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.timestamp-*.mjs
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.swp
+*.swo
+*~
+
+# --- Logs ---
+logs/
+*.log
+
+# --- Environment & Secrets ---
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+application-local.yml
+application-*.yml.bak
+
+# --- Database ---
+# 忽略所有 SQL 文件，仅保留 orderx_db_init.sql
+*.sql
+!orderx_db_init.sql
+*.sql.bak
+dump.rdb
+
+# --- Docker ---
+docker-compose.override.yml
+
+# --- Build ---
+build/
+out/
+
+# --- IDE Specs ---
+.trae/
+
+# --- Test ---
+.test/
+*.iml
+.test*

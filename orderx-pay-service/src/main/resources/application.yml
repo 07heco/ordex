@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: orderx-pay-service
+  profiles:
+    active: dev

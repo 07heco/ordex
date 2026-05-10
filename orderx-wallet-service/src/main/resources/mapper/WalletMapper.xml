@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orderx.wallet.mapper.WalletMapper">
+    <select id="selectByUserId" resultType="com.orderx.wallet.entity.Wallet">
+        SELECT * FROM wallet WHERE user_id = #{userId}
+    </select>
+
+    <update id="updateBalance">
+        UPDATE wallet
+        SET balance = balance + #{amount},
+            update_time = NOW()
+        WHERE id = #{walletId}
+    </update>
+
+    <update id="freezeBalance">
+        UPDATE wallet
+        SET balance = balance - #{amount},
+            frozen_balance = frozen_balance + #{amount},
+            update_time = NOW()
+        WHERE id = #{walletId}
+    </update>
+
+    <update id="unfreezeBalance">
+        UPDATE wallet
+        SET balance = balance + #{amount},
+            frozen_balance = frozen_balance - #{amount},
+            update_time = NOW()
+        WHERE id = #{walletId}
+    </update>
+</mapper>

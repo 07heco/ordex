@@ -1,0 +1,61 @@
+spring:
+  cloud:
+    gateway:
+      enabled: true
+      routes:
+        # 用户服务路由
+        - id: orderx-user-service
+          uri: lb://orderx-user-service
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=2
+
+        # 商品服务路由
+        - id: orderx-product-service
+          uri: lb://orderx-product-service
+          predicates:
+            - Path=/api/product/**
+          filters:
+            - StripPrefix=2
+
+        # 库存服务路由
+        - id: orderx-stock-service
+          uri: lb://orderx-stock-service
+          predicates:
+            - Path=/api/stock/**
+          filters:
+            - StripPrefix=2
+
+        # 订单服务路由
+        - id: orderx-order-service
+          uri: lb://orderx-order-service
+          predicates:
+            - Path=/api/order/**
+          filters:
+            - StripPrefix=2
+
+        # 支付服务路由
+        - id: orderx-pay-service
+          uri: lb://orderx-pay-service
+          predicates:
+            - Path=/api/pay/**
+          filters:
+            - StripPrefix=2
+
+        # 营销服务路由
+        - id: orderx-marketing-service
+          uri: lb://orderx-marketing-service
+          predicates:
+            - Path=/api/marketing/**
+          filters:
+            - StripPrefix=2
+
+server:
+  port: 8080
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

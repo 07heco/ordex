@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orderx.stock.mapper.StockMapper">
+    <update id="lockStock">
+        UPDATE stock
+        SET locked_quantity = locked_quantity + #{quantity},
+            available_quantity = available_quantity - #{quantity}
+        WHERE product_id = #{productId}
+          AND available_quantity >= #{quantity}
+    </update>
+
+    <update id="unlockStock">
+        UPDATE stock
+        SET locked_quantity = locked_quantity - #{quantity},
+            available_quantity = available_quantity + #{quantity}
+        WHERE product_id = #{productId}
+          AND locked_quantity >= #{quantity}
+    </update>
+
+    <update id="reduceStock">
+        UPDATE stock
+        SET quantity = quantity - #{quantity},
+            locked_quantity = locked_quantity - #{quantity}
+        WHERE product_id = #{productId}
+          AND locked_quantity >= #{quantity}
+    </update>
+
+    <select id="selectByProductId" resultType="com.orderx.stock.entity.Stock">
+        SELECT * FROM stock WHERE product_id = #{productId}
+    </select>
+</mapper>

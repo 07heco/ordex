@@ -1,0 +1,74 @@
+spring:
+  main:
+    web-application-type: reactive
+  cloud:
+    gateway:
+      enabled: true
+      routes:
+        # 用户服务路由 (端口8081)
+        - id: user-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/user/**
+        # 商品服务路由 (端口8083)
+        - id: product-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/product/**
+        # 库存服务路由 (端口8088)
+        - id: stock-service
+          uri: http://localhost:8088
+          predicates:
+            - Path=/api/stock/**
+        # 订单服务路由 (端口8084)
+        - id: order-service
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api/order/**
+        # 支付服务路由 (端口8085)
+        - id: payment-service
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api/pay/**
+        # 优惠券服务路由 (端口8086)
+        - id: coupon-service
+          uri: http://localhost:8086
+          predicates:
+            - Path=/api/coupons/**,/api/coupon-templates/**
+        # 钱包服务路由 (端口8087)
+        - id: wallet-service
+          uri: http://localhost:8087
+          predicates:
+            - Path=/api/wallet/**
+
+server:
+  port: 8080
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+# 监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+# Arthas 配置
+arthas:
+  enabled: false
+
+# Sentinel 日志目录配置
+csp:
+  sentinel:
+    log:
+      dir: ./logs/sentinel
